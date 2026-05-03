@@ -1,0 +1,20 @@
+[project]
+name = "pinly-backend"
+version = "0.1.0"
+description = "Pinly: map-aware single-user AI agent (FastAPI + LangGraph + CopilotKit)."
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "fastapi==0.115.0",
+    "uvicorn[standard]==0.32.0",
+    "langgraph==0.2.50",
+    "langchain==0.3.7",
+    "langchain-google-genai==2.0.5",
+    "langchain-core==0.3.15",
+    "copilotkit==0.1.40",
+    "python-dotenv==1.0.1",
+    "httpx==0.27.2",
+    "pydantic==2.9.2",
+]
+
+[tool.uv]
+package = false

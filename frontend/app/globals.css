@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body { height: 100%; }
+body { @apply bg-slate-50 text-slate-900; }
+
+/* MapLibre's required CSS is imported in layout.tsx */
+
+.search-marker {
+  width: 12px; height: 12px; border-radius: 9999px;
+  background: rgba(59, 130, 246, 0.6);
+  border: 2px solid white;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  cursor: pointer;
+}
+.search-marker:hover { background: rgba(59, 130, 246, 0.95); transform: scale(1.2); }
+
+.bookmark-marker {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: white; border: 2px solid #f59e0b;
+  border-radius: 9999px; padding: 2px 8px; font-size: 12px;
+  font-weight: 600; color: #78350f;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  cursor: pointer; white-space: nowrap;
+  max-width: 220px; overflow: hidden; text-overflow: ellipsis;
+}
+.bookmark-marker .star { color: #f59e0b; }
+.bookmark-marker:hover { background: #fffbeb; }
