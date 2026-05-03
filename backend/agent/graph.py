@@ -13,6 +13,7 @@ from typing import Any, Dict, List
 from langchain_core.messages import SystemMessage, ToolMessage
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langgraph.graph import StateGraph, START, END
+from langgraph.checkpoint.memory import MemorySaver
 
 from .state import PinlyState
 from .tools import BACKEND_TOOLS, BACKEND_TOOL_NAMES
@@ -50,7 +51,7 @@ BEHAVIOR
 
 def _llm():
     return ChatGoogleGenerativeAI(
-        model="gemini-2.0-flash",
+        model="gemini-2.5-flash",
         temperature=0.2,
         google_api_key=os.getenv("GOOGLE_API_KEY"),
     )
@@ -111,4 +112,4 @@ builder.add_node("backend_tools", backend_tool_node)
 builder.add_edge(START, "chat")
 builder.add_conditional_edges("chat", route_after_chat, {"backend": "backend_tools", "end": END})
 builder.add_edge("backend_tools", "chat")
-graph = builder.compile()
+graph = builder.compile(checkpointer=MemorySaver())

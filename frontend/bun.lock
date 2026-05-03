@@ -5,9 +5,10 @@
     "": {
       "name": "pinly-ui",
       "dependencies": {
-        "@copilotkit/react-core": "^1.8.0",
-        "@copilotkit/react-ui": "^1.8.0",
-        "@copilotkit/runtime": "^1.8.0",
+        "@copilotkit/react-core": "1.56.5",
+        "@copilotkit/react-ui": "1.56.5",
+        "@copilotkit/runtime": "1.56.5",
+        "@copilotkit/shared": "1.56.5",
         "maplibre-gl": "^4.7.1",
         "next": "14.2.15",
         "react": "^18.3.1",
@@ -1656,6 +1657,8 @@
     "@shikijs/core/@types/hast": ["@types/hast@3.0.4", "", { "dependencies": { "@types/unist": "*" } }, "sha512-WPs+bbQw5aCj+x6laNGWLH3wviHtoCv/P3+otBhbOhJgG8qtpdAMlTCxLtsTWA7LH1Oh/bFCHsBn0TPS5m30EQ=="],
 
     "@shikijs/types/@types/hast": ["@types/hast@3.0.4", "", { "dependencies": { "@types/unist": "*" } }, "sha512-WPs+bbQw5aCj+x6laNGWLH3wviHtoCv/P3+otBhbOhJgG8qtpdAMlTCxLtsTWA7LH1Oh/bFCHsBn0TPS5m30EQ=="],
+
+    "@types/mdast/@types/unist": ["@types/unist@3.0.3", "", {}, "sha512-ko/gIFJRv177XgZsZcBwnqJN5x/Gien8qNOn0D5bQU/zAzVf9Zt3BlcUiLqhV9y4ARk0GbT3tnUiPNgnTXzc/Q=="],
 
     "accepts/mime-types": ["mime-types@2.1.35", "", { "dependencies": { "mime-db": "1.52.0" } }, "sha512-ZDY+bPm5zTTF+YpCrAU9nK0UgICYPT0QtT1NZWFv4s++TNkcgVaT0g6+4R2uI4MjQjzysHB1zxuWL50hzaeXiw=="],
 

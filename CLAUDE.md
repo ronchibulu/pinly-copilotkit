@@ -17,25 +17,27 @@ uv sync
 copy .env.example .env   # edit, paste GOOGLE_API_KEY
 uv run uvicorn main:app --reload --port 8000
 
-# Frontend (port 3000) — separate terminal
+# Frontend (port 3000) — separate terminal, uses bun
 cd frontend
-npm install
+bun install
 copy .env.local.example .env.local
-npm run dev
+bun run dev
 ```
 
 Backend uses **uv** with `pyproject.toml`. Source of truth: `pyproject.toml` + `uv.lock`. Do not call `pip`/`python` directly — use `uv add <pkg>` / `uv remove <pkg>` / `uv run ...`. `uv sync` rebuilds `.venv` from the lockfile. `requirements.txt` retained for reference only; do not edit by hand.
 
 Frontend hits `LANGGRAPH_BACKEND_URL` (default `http://localhost:8000/copilotkit`) and `NEXT_PUBLIC_BACKEND_BASE` (default `http://localhost:8000`) for bookmark CRUD. Both must point at the running backend.
 
-No test suite, no linter config, no build step beyond `next build`. Backend has no test runner.
+Frontend uses **bun** as package manager and script runner. Source of truth: `package.json` + `bun.lock`. Use `bun add <pkg>` / `bun remove <pkg>` / `bun run <script>` / `bunx <bin>`. Do not call `npm`/`npx`/`yarn`/`pnpm`. `bun install` rebuilds `node_modules` from the lockfile.
+
+No test suite, no linter config, no build step beyond `bun run build` (`next build`). Backend has no test runner.
 
 ## Frontend UI: shadcn/ui
 
 All UI components must use **shadcn/ui** primitives. Tailwind is already configured. When adding/changing UI:
 
-- Install components via the shadcn CLI: `npx shadcn@latest add <component>` (button, dialog, drawer, dropdown-menu, input, badge, etc.). Components land in `frontend/components/ui/` and are owned by this repo — edit them freely.
-- First time only: `npx shadcn@latest init` to scaffold `components.json`, `lib/utils.ts` (cn helper), and CSS vars in `globals.css`.
+- Install components via the shadcn CLI: `bunx shadcn@latest add <component>` (button, dialog, drawer, dropdown-menu, input, badge, etc.). Components land in `frontend/components/ui/` and are owned by this repo — edit them freely.
+- First time only: `bunx shadcn@latest init` to scaffold `components.json`, `lib/utils.ts` (cn helper), and CSS vars in `globals.css`.
 - Compose product UI (`MapView`, `FilterChips`, `BookmarkDrawer`, `PoiCard`) from shadcn primitives, not raw `<div>`/`<button>`. The `BookmarkDrawer` should use shadcn `Drawer` or `Sheet`; `FilterChips` should use shadcn `Badge` + `Toggle`; `PoiCard` should use shadcn `Card`.
 - Do not introduce a second component library (MUI, Chakra, Radix-direct). Radix is fine **only** as it ships under shadcn.
 - See the `vercel:shadcn` skill for installation/composition guidance when in doubt.
@@ -93,4 +95,5 @@ When the user omits a location, the agent uses the live viewport `bounds` (south
 - Adding ambient context: `useCopilotReadable` in `CopilotBridge.tsx`. Description matters — it's what the LLM sees.
 - Bookmark schema changes: update `BookmarkIn`/`BookmarkPatch` in `main.py`, the `save_bookmark` tool in `tools.py`, and the `Bookmark` type in `store.ts` together.
 - New backend dep: `uv add <pkg>` (writes to `pyproject.toml` + `uv.lock`).
-- New UI element: reach for shadcn first (`npx shadcn@latest add <component>`); only hand-roll if shadcn has no equivalent.
+- New frontend dep: `bun add <pkg>` (writes to `package.json` + `bun.lock`).
+- New UI element: reach for shadcn first (`bunx shadcn@latest add <component>`); only hand-roll if shadcn has no equivalent.

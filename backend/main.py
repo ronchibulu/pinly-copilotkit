@@ -1,4 +1,4 @@
-"""FastAPI server: CopilotKit endpoint + bookmark CRUD."""
+"""FastAPI server: AG-UI agent endpoint + bookmark CRUD."""
 import os
 from typing import List, Optional
 
@@ -7,8 +7,8 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-from copilotkit import CopilotKitRemoteEndpoint, LangGraphAgent
-from copilotkit.integrations.fastapi import add_fastapi_endpoint
+from copilotkit import LangGraphAGUIAgent
+from ag_ui_langgraph import add_langgraph_fastapi_endpoint
 
 from agent.graph import graph
 from agent import memory
@@ -20,14 +20,15 @@ app.add_middleware(
     allow_origins=["*"], allow_methods=["*"], allow_headers=["*"],
 )
 
-sdk = CopilotKitRemoteEndpoint(agents=[
-    LangGraphAgent(
+add_langgraph_fastapi_endpoint(
+    app=app,
+    agent=LangGraphAGUIAgent(
         name="pinly",
         description="Map-aware single-user assistant for any OSM domain.",
         graph=graph,
-    )
-])
-add_fastapi_endpoint(app, sdk, "/copilotkit")
+    ),
+    path="/copilotkit",
+)
 
 
 # ---------- bookmarks REST ----------

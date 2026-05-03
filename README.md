@@ -69,11 +69,11 @@ pip install -r requirements.txt
 copy .env.example .env                            # paste GOOGLE_API_KEY
 uvicorn main:app --reload --port 8000
 
-# Frontend (new terminal)
+# Frontend (new terminal) — uses bun
 cd ../frontend
-npm install
+bun install
 copy .env.local.example .env.local
-npm run dev    # http://localhost:3000
+bun run dev    # http://localhost:3000
 ```
 
 Bookmarks persist to `backend/data/bookmarks.jsonl` — grep-friendly, version-controllable, and survives restarts. No database required.
